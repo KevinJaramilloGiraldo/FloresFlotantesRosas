@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paisaje Animado</title>
+
+<style>
+
+*, *::before, *::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+/* ESCENA */
+.escena{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* CIELO */
+.cielo{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        180deg,
+        #ff8b1e 0%,
+        #4fffc4 40%,
+        #87e4eb 70%,
+        #dff2ff 100%
+    );
+    animation:cielobrillo 10s ease-in-out infinite alternate;
+}
+
+@keyframes cielobrillo{
+    0%{
+        filter:brightness(1);
+    }
+
+    100%{
+        filter:brightness(1.08);
+    }
+}
+
+/* SOL */
+.sol{
+    position:absolute;
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:#FFD93D;
+    top:60px;
+    left:100px;
+    box-shadow:0 0 50px #FFD93D;
+    z-index:5;
+    animation:solMover 4s ease-in-out infinite alternate;
+}
+
+/* RAYOS */
+.sol::before{
+    content:"";
+    position:absolute;
+    top:-35px;
+    left:-35px;
+    width:190px;
+    height:190px;
+    border-radius:50%;
+    background:
+    repeating-conic-gradient(
+        rgba(255,215,0,0.9) 0deg 10deg,
+        transparent 10deg 20deg
+    );
+    animation:girarRayos 10s linear infinite;
+    z-index:-1;
+}
+
+@keyframes girarRayos{
+    0%{
+        transform:rotate(0deg);
+    }
+
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes solMover{
+    0%{
+        transform:translateY(0px);
+    }
+
+    100%{
+        transform:translateY(10px);
+    }
+}
+
+/* NUBES */
+.nube{
+    position:absolute;
+    background:white;
+    border-radius:50px;
+    z-index:3;
+}
+
+.nube::before,
+.nube::after{
+    content:"";
+    position:absolute;
+    background:white;
+    border-radius:50%;
+}
+
+.nube-1{
+    width:140px;
+    height:50px;
+    top:8%;
+    left:-160px;
+    animation:nubeMover 35s linear infinite;
+}
+
+.nube-1::before{
+    width:70px;
+    height:70px;
+    top:-35px;
+    left:20px;
+}
+
+.nube-1::after{
+    width:55px;
+    height:55px;
+    top:-25px;
+    left:70px;
+}
+
+.nube-2{
+    width:100px;
+    height:40px;
+    top:18%;
+    left:-120px;
+    opacity:0.6;
+    animation:nubeMover 45s linear infinite 8s;
+}
+
+.nube-2::before{
+    width:55px;
+    height:55px;
+    top:-28px;
+    left:15px;
+}
+
+.nube-2::after{
+    width:40px;
+    height:40px;
+    top:-18px;
+    left:55px;
+}
+
+.nube-3{
+    width:180px;
+    height:60px;
+    top:5%;
+    left:-200px;
+    animation:nubeMover 50s linear infinite 18s;
+}
+
+.nube-3::before{
+    width:80px;
+    height:80px;
+    top:-40px;
+    left:30px;
+}
+
+.nube-3::after{
+    width:65px;
+    height:65px;
+    top:-30px;
+    left:90px;
+}
+
+@keyframes nubeMover{
+    0%{
+        transform:translateX(0);
+    }
+
+    100%{
+        transform:translateX(calc(100vw + 250px));
+    }
+}
+
+/* MONTAÑAS */
+.montana{
+    position:absolute;
+    bottom:180px;
+    width:0;
+    height:0;
+    border-left:220px solid transparent;
+    border-right:220px solid transparent;
+    border-bottom:350px solid #4f7d5c;
+    z-index:2;
+}
+
+.m1{
+    left:-40px;
+}
+
+.m2{
+    left:280px;
+    border-bottom-color:#3b6650;
+}
+
+.m3{
+    right:-20px;
+}
+
+/* SUELO */
+.suelo{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:220px;
+    background:#4CAF50;
+    z-index:4;
+}
+
+/* ÁRBOLES */
+.arbol{
+    position:absolute;
+    bottom:170px;
+    width:40px;
+    height:180px;
+    background:#5D4037;
+    border-radius:10px;
+    z-index:5;
+}
+
+.arbol::before{
+    content:"";
+    position:absolute;
+    bottom:90px;
+    left:-60px;
+    width:160px;
+    height:160px;
+    background:#228B22;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.arbol::after{
+    content:"";
+    position:absolute;
+    bottom:150px;
+    left:-45px;
+    width:130px;
+    height:130px;
+    background:#32CD32;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.arbol1{
+    left:80px;
+}
+
+.arbol2{
+    right:120px;
+}
+
+.arbol3{
+    left:250px;
+    transform:scale(0.8);
+}
+
+.arbol4{
+    right:280px;
+    transform:scale(0.8);
+}
+
+/* FRASE */
+.frase{
+    position:absolute;
+    top:45%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    background:rgba(255,255,255,0.75);
+    padding:20px 35px;
+    border-radius:20px;
+    font-size:2rem;
+    font-weight:bold;
+    color:#2c3e50;
+    text-align:center;
+    z-index:10;
+    animation:fraseAnimada 3s infinite;
+}
+
+@keyframes fraseAnimada{
+    0%{
+        transform:translate(-50%, -50%) scale(1);
+    }
+
+    50%{
+        transform:translate(-50%, -50%) scale(1.05);
+    }
+
+    100%{
+        transform:translate(-50%, -50%) scale(1);
+    }
+}
+
+/* FLORES */
+.flor{
+    position:absolute;
+    width:25px;
+    height:25px;
+    background:pink;
+    border-radius:50%;
+    z-index:7;
+    animation:florMover 3s ease-in-out infinite alternate;
+}
+
+.flor::before,
+.flor::after{
+    content:"";
+    position:absolute;
+    width:25px;
+    height:25px;
+    background:pink;
+    border-radius:50%;
+}
+
+.flor::before{
+    top:-12px;
+    left:0;
+}
+
+.flor::after{
+    left:-12px;
+    top:0;
+}
+
+.centro{
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:yellow;
+    border-radius:50%;
+    top:6px;
+    left:6px;
+    z-index:10;
+}
+
+@keyframes florMover{
+    0%{
+        transform:translateY(0px);
+    }
+
+    100%{
+        transform:translateY(5px);
+    }
+}
+
+/* POSICIONES FLORES */
+.f1{ bottom:120px; left:40%; }
+.f2{ bottom:140px; left:48%; }
+.f3{ bottom:115px; left:56%; }
+.f4{ bottom:150px; left:52%; }
+.f5{ bottom:130px; left:35%; }
+.f6{ bottom:110px; left:44%; }
+.f7{ bottom:145px; left:60%; }
+.f8{ bottom:125px; left:66%; }
+.f9{ bottom:150px; left:72%; }
+.f10{ bottom:105px; left:28%; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .frase{
+        width:85%;
+        font-size:1.2rem;
+        padding:15px;
+    }
+
+    .sol{
+        width:90px;
+        height:90px;
+        top:40px;
+        left:30px;
+    }
+
+    .sol::before{
+        width:140px;
+        height:140px;
+        top:-25px;
+        left:-25px;
+    }
+
+    .montana{
+        border-left:140px solid transparent;
+        border-right:140px solid transparent;
+        border-bottom:220px solid #4f7d5c;
+    }
+
+    .m2{
+        left:120px;
+    }
+
+    .arbol{
+        width:25px;
+        height:120px;
+        bottom:150px;
+    }
+
+    .arbol::before{
+        width:100px;
+        height:100px;
+        left:-38px;
+        bottom:60px;
+    }
+
+    .arbol::after{
+        width:80px;
+        height:80px;
+        left:-28px;
+        bottom:100px;
+    }
+
+    .arbol3{
+        left:120px;
+        transform:scale(0.6);
+    }
+
+    .arbol4{
+        right:120px;
+        transform:scale(0.6);
+    }
+
+    .suelo{
+        height:180px;
+    }
+
+    .flor{
+        width:18px;
+        height:18px;
+    }
+
+    .flor::before,
+    .flor::after{
+        width:18px;
+        height:18px;
+    }
+
+    .centro{
+        width:8px;
+        height:8px;
+        top:18%;
+        left:5%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="escena">
+
+    <!-- Cielo -->
+    <div class="cielo"></div>
+
+    <!-- Sol -->
+    <div class="sol"></div>
+
+    <!-- Nubes -->
+    <div class="nube nube-1"></div>
+    <div class="nube nube-2"></div>
+    <div class="nube nube-3"></div>
+
+    <!-- Montañas -->
+    <div class="montana m1"></div>
+    <div class="montana m2"></div>
+    <div class="montana m3"></div>
+
+    <!-- Árboles -->
+    <div class="arbol arbol1"></div>
+    <div class="arbol arbol2"></div>
+    <div class="arbol arbol3"></div>
+    <div class="arbol arbol4"></div>
+
+    <!-- Frase -->
+    <div class="frase">
+        "La meta es ser mejor que ayer, no mejor que nadie"
+    </div>
+
+    <!-- Flores -->
+    <div class="flor f1"><div class="centro"></div></div>
+    <div class="flor f2"><div class="centro"></div></div>
+    <div class="flor f3"><div class="centro"></div></div>
+    <div class="flor f4"><div class="centro"></div></div>
+    <div class="flor f5"><div class="centro"></div></div>
+    <div class="flor f6"><div class="centro"></div></div>
+    <div class="flor f7"><div class="centro"></div></div>
+    <div class="flor f8"><div class="centro"></div></div>
+    <div class="flor f9"><div class="centro"></div></div>
+    <div class="flor f10"><div class="centro"></div></div>
+
+    <!-- Suelo -->
+    <div class="suelo"></div>
+
+</div>
+
+</body>
+</html>
